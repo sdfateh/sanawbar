@@ -15,13 +15,14 @@ function resubscribe() {
 	}
 }
 
-export function getRealtimeClient() {
+export function getRealtimeClient(options) {
 	const config = getRealtimeConfig();
 	if (config.enabled === false || !config.site_name) return null;
 
 	if (!socket) {
 		const namespace = `/${String(config.site_name).replace(/^\/+/, "")}`;
 		socket = io(`${window.location.origin}${namespace}`, {
+			...options,
 			withCredentials: true,
 		});
 		socket.on("connect", resubscribe);
@@ -30,8 +31,8 @@ export function getRealtimeClient() {
 	return socket;
 }
 
-export function initRealtime() {
-	return getRealtimeClient();
+export function initRealtime(options) {
+	return getRealtimeClient(options);
 }
 
 export function onRealtime(event, handler) {
