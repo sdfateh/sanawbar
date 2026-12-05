@@ -1,0 +1,99 @@
+{
+ "doctype": "DocType",
+ "name": "SANAWBAR AI Prompt",
+ "module": "Sanawbar",
+ "engine": "InnoDB",
+ "field_order": [
+  "prompt_name",
+  "app_module",
+  "enabled",
+  "target_doctype",
+  "button_label",
+  "button_label_ar",
+  "prompt_text",
+  "context_fields",
+  "collect_notes",
+  "allow_save_as_comment"
+ ],
+ "fields": [
+  {
+   "fieldname": "prompt_name",
+   "fieldtype": "Data",
+   "label": "Prompt Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "app_module",
+   "fieldtype": "Link",
+   "label": "Application Module",
+   "options": "Module Def",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "target_doctype",
+   "fieldtype": "Link",
+   "label": "Target DocType",
+   "options": "DocType",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "button_label",
+   "fieldtype": "Data",
+   "label": "Button Label",
+   "reqd": 1
+  },
+  {
+   "fieldname": "button_label_ar",
+   "fieldtype": "Data",
+   "label": "Arabic Button Label"
+  },
+  {
+   "fieldname": "prompt_text",
+   "fieldtype": "Long Text",
+   "label": "Prompt Instructions",
+   "reqd": 1
+  },
+  {
+   "fieldname": "context_fields",
+   "fieldtype": "Small Text",
+   "label": "Record Fields",
+   "description": "Enter one record fieldname per line to include it in the prompt."
+  },
+  {
+   "fieldname": "collect_notes",
+   "fieldtype": "Check",
+   "label": "Collect Additional Notes",
+   "default": "0"
+  },
+  {
+   "fieldname": "allow_save_as_comment",
+   "fieldtype": "Check",
+   "label": "Allow Saving Draft as Comment",
+   "default": "0"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1
+  }
+ ],
+ "autoname": "format:{app_module}-{prompt_name}",
+ "naming_rule": "Expression",
+ "title_field": "button_label",
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

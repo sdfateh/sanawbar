@@ -30,14 +30,16 @@ export async function call(method, body, options = {}) {
 	}
 
 	if (!res.ok) {
-		let message = data.exception || data._error_message || res.statusText;
+		let messages = [];
 		try {
-			const parsed = JSON.parse(data._server_messages || "[]");
-			if (parsed.length) message = JSON.parse(parsed[0]).message || message;
-		} catch {
-			/* use the best message already available */
-		}
+			messages = JSON.parse(data._server_messages || "[]").map((row) =>
+				typeof row === "string" ? JSON.parse(row) : row,
+			);
+		} catch { /* malformed messages must not hide the exception */ }
+		const thrown = messages.filter((row) => row.raise_exception);
+		const message = data.exception || thrown.at(-1)?.message || data._error_message || res.statusText;
 		const error = new Error(message);
+		error.warnings = messages.filter((row) => !row.raise_exception).map((row) => row.message).filter(Boolean);
 		error.status = res.status;
 		error.type = data.exc_type;
 		throw error;

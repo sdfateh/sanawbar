@@ -54,6 +54,7 @@ export default function DateTimePicker({
 	placeholder,
 	disabled,
 	allowClear = true,
+	defaultTimeToNow = false,
 	id,
 	className,
 	"aria-describedby": describedBy,
@@ -177,7 +178,7 @@ export default function DateTimePicker({
 	}
 
 	function setTimePart(part, raw) {
-		const base = selected || startOfDay(new Date());
+		const base = selected || (defaultTimeToNow ? cursor : startOfDay(new Date()));
 		const n = Number(raw);
 		if (Number.isNaN(n)) return;
 		const next = new Date(base);
@@ -397,14 +398,14 @@ export default function DateTimePicker({
 								<Clock size={14} className="shrink-0 text-content-faint" />
 								<TimeInput
 									label={__("Hour")}
-									value={selected ? selected.getHours() : 0}
+									value={selected ? selected.getHours() : defaultTimeToNow ? cursor.getHours() : 0}
 									max={23}
 									onChange={(v) => setTimePart("h", v)}
 								/>
 								<span className="text-content-faint">:</span>
 								<TimeInput
 									label={__("Minute")}
-									value={selected ? selected.getMinutes() : 0}
+									value={selected ? selected.getMinutes() : defaultTimeToNow ? cursor.getMinutes() : 0}
 									max={59}
 									onChange={(v) => setTimePart("m", v)}
 								/>

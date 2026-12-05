@@ -261,7 +261,7 @@ function ProfileMenu({ deskHref, clearing, loggingOut, onClearCache, onLanguageC
 	);
 }
 
-export default function AppShell({ brand, links: navLinks = [], deskHref, footer }) {
+export default function AppShell({ brand, links: navLinks = [], deskHref, footer, headerTools }) {
 	const [clearing, setClearing] = useState(false);
 	const [loggingOut, setLoggingOut] = useState(false);
 	const [discardPrompt, setDiscardPrompt] = useState(null);
@@ -394,6 +394,8 @@ export default function AppShell({ brand, links: navLinks = [], deskHref, footer
 							<PageNavigation links={links} />
 						</div>
 					)}
+
+					{headerTools}
 
 					<div className="ms-auto shrink-0">
 						<ProfileMenu

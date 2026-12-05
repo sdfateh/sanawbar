@@ -12,3 +12,5 @@ Use `@sanawbar/core/components/AppShell` and its shared `PageNavigation` for pro
 - Use logical spacing and alignment. Translate group and page labels through the shared helper, preserving document IDs and user content as data. Verify English and Arabic at phone, tablet, and desktop widths.
 
 Run `frontend/tests/navigation.cjs` with isolated production builds of each consumer to check discovery, keyboard behavior, target sizes, header overflow, and accessibility. The runner accepts only `/tmp/` build directories and synthetic API responses.
+
+Applications may supply `headerTools` to the shared shell for context controls such as a company selector. Keep these controls compact and labelled, preserve the profile menu, and verify header wrapping and 44px touch targets at phone and tablet widths.
